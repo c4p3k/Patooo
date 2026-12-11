@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patooo FKG</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#26354b}
+header{background:#244d70;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
+header small{color:#d5e8f8}
+header h1{margin:12px 0 5px;font-size:27px}
+header p{font-size:14px;color:#d5e8f8}
+main{max-width:850px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;overflow-x:auto;margin:10px 0 22px}
+nav button{border:0;border-radius:12px;padding:12px 16px;background:white;color:#34516e;white-space:nowrap;font-weight:bold}
+nav button.active{background:#244d70;color:white}
+.card{background:white;border-radius:17px;padding:19px;margin-bottom:14px;box-shadow:0 3px 14px #243b5310}
+h2{font-size:20px;margin-top:5px}
+h3{margin:8px 0}
+.muted{color:#7b8999;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;background:#eaf2f9;border-radius:14px;padding:16px 5px}
+.stat strong{font-size:23px;color:#244d70;display:block}
+.stat span{font-size:11px;color:#63788c}
+.item{border:1px solid #e4eaf0;border-radius:12px;padding:15px;margin:10px 0}
+button.action{background:#244d70;color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+button.secondary{background:#eaf2f9;color:#244d70;border:0;border-radius:10px;padding:11px;cursor:pointer}
+input{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:10px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #dce3eb;background:white;border-radius:10px}
+.option:focus,.option:hover{background:#eaf2f9}
+.answer{background:#eaf5ef;padding:12px;border-radius:10px;margin-top:12px}
+footer{text-align:center;color:#8995a3;font-size:12px;padding:25px}
+[hidden]{display:none!important}
+@media(max-width:500px){.stats{gap:6px}.stat{padding:12px 3px}}
+</style>
+</head>
+<body>
+<header>
+<small>LEARNING PLATFORM · FKG</small>
+<h1>Farmakologi FKG 🦷</h1>
+<p>Belajar lebih mudah, pahami materi, dan persiapkan UAS!</p>
+</header>
+
+<main>
+<div class="stats">
+<div class="stat"><strong>10</strong><span>Topik materi</span></div>
+<div class="stat"><strong>0</strong><span>Flashcard</span></div>
+<div class="stat"><strong>0</strong><span>Soal selesai</span></div>
+</div>
+
+<nav>
+<button class="active" onclick="show('home',this)">Beranda</button>
+<button onclick="show('materi',this)">Materi</button>
+<button onclick="show('kartu',this)">Flashcard</button>
+<button onclick="show('kuis',this)">Latihan soal</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Selamat datang! 👋</h2>
+<p>Selamat belajar Farmakologi. Gunakan platform ini untuk mengulang materi kuliah dan berlatih sebelum ujian.</p>
+<p class="muted">Website belajar pribadi · Farmakologi FKG</p>
+</div>
+<div class="card">
+<h2>Menu belajar</h2>
+<div class="item">📚 <b>Materi kuliah</b><p class="muted">Pelajari rangkuman setiap topik.</p></div>
+<div class="item">🗂️ <b>Flashcard</b><p class="muted">Hafalkan istilah dan konsep penting.</p></div>
+<div class="item">✍️ <b>Latihan soal</b><p class="muted">Uji pemahaman dengan soal pilihan ganda.</p></div>
+</div>
+</section>
+
+<section id="materi" hidden>
+<div class="card">
+<h2>📚 Materi Farmakologi</h2>
+<p class="muted">Daftar materi perkuliahan.</p>
+<input id="cari" placeholder="Cari materi..." oninput="filterMateri()">
+<div id="daftar">
+</div>
+</div>
+</section>
+
+<section id="kartu" hidden>
+<div class="card">
+<h2>🗂️ Flashcard</h2>
+<p class="muted">Tempat menghafalkan konsep farmakologi.</p>
+<div class="item" style="text-align:center;padding:30px">
+<p id="pertanyaan">Flashcard akan ditambahkan setelah materi kuliah dimasukkan.</p>
+<strong id="jawaban" hidden></strong>
+</div>
+<button class="action" onclick="document.getElementById('jawaban').hidden=false">Lihat jawaban</button>
+</div>
+</section>
+
+<section id="kuis" hidden>
+<div class="card">
+<h2>✍️ Latihan soal</h2>
+<p>Bank soal akan diisi berdasarkan materi PPT kuliah.</p>
+<div class="item">
+<b>Belum ada soal yang dimasukkan.</b>
+<p class="muted">Soal dan pembahasan akan ditambahkan sesuai sumber materi.</p>
+</div>
+</div>
+</section>
+<footer>Farmakologi FKG · Study smarter, learn better.</footer>
+</main>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+const topics=[
+"Topik 1","Topik 2","Topik 3","Topik 4","Topik 5",
+"Topik 6","Topik 7","Topik 8","Topik 9","Topik 10"
+];
+function renderMateri(arr){
+document.getElementById('daftar').innerHTML=arr.map(t=>
+`<div class="item">📖 <b>${t}</b><p class="muted">Materi belum dimasukkan.</p></div>`
+).join('');
+}
+function filterMateri(){
+const q=document.getElementById('cari').value.toLowerCase();
+renderMateri(topics.filter(t=>t.toLowerCase().includes(q)));
+}
+renderMateri(topics);
+</script>
+</body>
+</html>
